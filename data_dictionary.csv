@@ -1,0 +1,53 @@
+field_name,modality_scope,data_type,allowed_values_or_range,leakage_status,description
+patient_id,All (MG/US/MRI),string,900 unique anonymized hashes,Identifier,Master cross-modality patient identifier enforcing patient-disjoint splits
+modality_pid,All (MG/US/MRI),string,"MG_PID001-533; US_PID001-338; MRI_PID001-225 (1,096 total)",Identifier,Sequential modality-specific study identifier mapped 1:1 to filenames
+file_name,All (MG/US/MRI),string,Standardized 16-bit PNG filename,Identifier,Relative image filename within modality archive
+modality,All (MG/US/MRI),categorical,"MG, US, MRI",Pre-diagnostic,Imaging modality code
+sex,All (MG/US/MRI),categorical,"female, not_reported",Pre-diagnostic,Biological sex recorded at registration
+age,All (MG/US/MRI),numeric,"18-95 (years), not_reported",Pre-diagnostic,Patient age in years at time of diagnostic imaging
+menopause_status,All (MG/US/MRI),categorical,"premenopausal, postmenopausal, perimenopausal, surgical, not_reported",Pre-diagnostic,Menopausal status from clinical intake or age >= 50 heuristic
+family_history,All (MG/US/MRI),categorical,"yes, no, not_reported",Pre-diagnostic,First- or second-degree family history of breast/ovarian cancer
+personal_history_of_cancer,All (MG/US/MRI),categorical,"yes, no, not_reported",Pre-diagnostic,Prior personal history of breast or related malignancy
+side,MG / US,categorical,"L, R, not_applicable, not_reported",Pre-diagnostic,Laterality of imaged breast (Left or Right)
+breast_side,MRI,categorical,"left, right, both, not_reported",Pre-diagnostic,Laterality of imaged breast in multiparametric MRI
+view,All (MG/US/MRI),categorical,"CC, MLO (MG); radial, anti_radial, transverse, longitudinal (US); axial, sagittal, coronal (MRI)",Pre-diagnostic,Standardized imaging acquisition projection or plane
+sequence_type,MRI,categorical,"t1, t1ce, t2, dwi, adc, stir, flair, not_reported",Pre-diagnostic,Multiparametric MRI pulse sequence identifier
+phase,MRI,categorical,"pre, post, dynamic, delayed, not_reported",Pre-diagnostic,Contrast timing phase relative to gadolinium administration
+contrast_used,MRI,categorical,"yes, no, not_reported, not_applicable",Pre-diagnostic,Administration of intravenous gadolinium contrast agent
+density_category,MG,categorical,"A, B, C, D, not_reported",Pre-diagnostic,ACR BI-RADS breast composition category (A=fatty to D=extremely dense)
+density_description,MG,categorical,"predominantly_fatty, scattered, heterogeneously_dense, extremely_dense, not_reported",Pre-diagnostic,Narrative ACR breast parenchymal density descriptor
+breast_composition,MRI,categorical,"fatty, scattered, heterogeneous, dense, not_reported",Pre-diagnostic,MRI fibroglandular tissue composition category
+background_parenchymal_enhancement,MRI,categorical,"minimal, mild, moderate, marked, not_reported",Pre-diagnostic,Level of normal fibroglandular background parenchymal enhancement (BPE)
+bpe_asymmetry,MRI,binary,"0, 1",Pre-diagnostic,Indicator of asymmetric background parenchymal enhancement
+skin_thickening,All (MG/US/MRI),categorical,"present, absent, not_reported",Pre-diagnostic,Presence of focal or diffuse skin thickening on imaging/exam
+skin_retraction,All (MG/US/MRI),categorical,"present, absent, not_reported",Pre-diagnostic,Presence of cutaneous dimpling or skin retraction
+nipple_retraction,All (MG/US/MRI),categorical,"present, absent, not_reported",Pre-diagnostic,Presence of acquired nipple inversion or retraction
+architectural_distortion,All (MG/US/MRI),categorical,"present, absent, not_reported",Pre-diagnostic,Parenchymal tethering or spiculation without definite central mass
+asymmetry,All (MG/US/MRI),categorical,"none, focal, developing, symmetrical, absent, present, not_reported",Pre-diagnostic,Fibroglandular tissue asymmetry descriptor
+lesion_type,All (MG/US/MRI),categorical,"mass, calcification, non-mass, focus, not_applicable, not_reported",Radiologist-Annotation,Primary morphological category of detected abnormality
+mass_shape,MG / US,categorical,"round, oval, lobular, lobulated, irregular, not_applicable, not_reported",Radiologist-Annotation,Shape descriptor for mass lesions
+mass_margins,MG / US,categorical,"circumscribed, microlobulated, indistinct, obscured, spiculated, not_applicable, not_reported",Radiologist-Annotation,Margin characteristics for mass lesions
+mass_density,MG,categorical,"high, equal, low, not_applicable, not_reported",Radiologist-Annotation,X-ray attenuation of mass relative to fibroglandular parenchyma
+mass_echo_pattern,US,categorical,"anechoic, hypoechoic, isoechoic, hyperechoic, complex, heterogeneous, not_applicable, not_reported",Radiologist-Annotation,Internal echogenicity of ultrasound mass
+mass_posterior_features,US,categorical,"enhancement, shadowing, combined, none, not_applicable, not_reported",Radiologist-Annotation,Acoustic transmission posterior to ultrasound mass
+mass_vascularity,US,categorical,"none, minimal, moderate, marked, not_applicable, not_reported",Radiologist-Annotation,Color/power Doppler internal or rim vascularity
+lesion_orientation,US,categorical,"parallel, not_parallel, not_applicable, not_reported",Radiologist-Annotation,Orientation of mass long axis relative to skin line
+calcification_type,MG,categorical,"fine_linear_branching, microcalcification, fine_pleomorphic, coarse_heterogeneous, round, not_applicable, not_reported",Radiologist-Annotation,Morphology of suspicious or benign calcifications
+calcification_distribution,MG,categorical,"linear, diffuse, regional, segmental, grouped, not_applicable, not_reported",Radiologist-Annotation,Spatial arrangement of calcifications
+lesion_shape,MRI,categorical,"round, oval, lobular, irregular, not_applicable, not_reported",Radiologist-Annotation,3D shape descriptor for MRI enhancing mass
+lesion_margin,MRI,categorical,"circumscribed, irregular, spiculated, not_applicable, not_reported",Radiologist-Annotation,Margin descriptor for MRI enhancing mass
+internal_enhancement_pattern,MRI,categorical,"homogeneous, heterogeneous, rim, dark_internal_septations, not_applicable, not_reported",Radiologist-Annotation,Internal contrast enhancement texture on T1CE
+kinetic_curve_type,MRI,categorical,"type_1, type_2, type_3, not_applicable, not_reported",Radiologist-Annotation,Dynamic contrast time-intensity curve (persistent/plateau/washout)
+distribution,All (MG/US/MRI),categorical,"upper_outer_quadrant, upper_inner_quadrant, lower_outer_quadrant, lower_inner_quadrant, central, periareolar, retroareolar, solitary, linear, segmental, regional, diffuse, not_applicable, not_reported",Radiologist-Annotation,Anatomical quadrant or spatial distribution
+number_of_lesions,All (MG/US/MRI),categorical/numeric,"1, 2, 3, multiple, integer >= 1, not_applicable, not_reported",Radiologist-Annotation,Count of discrete lesions documented in study
+roi_x,All (MG/US/MRI),numeric,"0 to image_width - 1 (pixels), not_applicable",Radiologist-Annotation,Top-left X coordinate of consensus lesion bounding box
+roi_y,All (MG/US/MRI),numeric,"0 to image_height - 1 (pixels), not_applicable",Radiologist-Annotation,Top-left Y coordinate of consensus lesion bounding box
+roi_width,All (MG/US/MRI),numeric,"1 to image_width (pixels), not_applicable",Radiologist-Annotation,Width of consensus lesion bounding box in pixels
+roi_height,All (MG/US/MRI),numeric,"1 to image_height (pixels), not_applicable",Radiologist-Annotation,Height of consensus lesion bounding box in pixels
+tumor_size,MG,numeric,"0.1 to 200.0 (mm/cm standardized), not_applicable, not_reported",Post-Diagnostic-Proxy,Measured maximum lesion diameter
+lesion_size,US,numeric,"0.1 to 200.0 (mm/cm standardized), not_applicable, not_reported",Post-Diagnostic-Proxy,Measured maximum ultrasound lesion diameter
+lymph_node_involvement,All (MG/US/MRI),categorical,"yes, no, not_applicable, not_reported",Post-Diagnostic-Proxy,Axillary or regional lymphadenopathy involvement
+birads,All (MG/US/MRI),ordinal,"1, 2, 3, 4, 5, 6, not_applicable, not_reported",Post-Diagnostic-Proxy,Final radiologist BI-RADS assessment category (exclude from leakage-free inference)
+diagnosis,All (MG/US/MRI),categorical,"normal, benign, probably_benign, suspicious, malignant, not_reported",Ground-Truth-Target,Reference clinical/histopathologic diagnostic outcome
+cancer_type,MG,categorical,"benign, probably_benign, invasive_ductal_carcinoma, not_applicable, not_reported",Ground-Truth-Target,Histopathological subtype classification
+label,All (MG/US/MRI),binary,"0 (benign/normal), 1 (malignant)",Ground-Truth-Target,Binary ground-truth classification target used for technical validation
